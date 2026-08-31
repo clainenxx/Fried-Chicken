@@ -18,8 +18,8 @@ Ikuti urutan ini persis — beberapa langkah saling bergantung (mis. Edge Functi
 
 ### 1. Clone & install
 ```bash
-git clone <url-repo-ini>
-cd <folder-repo>
+git clone https://github.com/clainenxx/Fried-Chicken
+cd ayamkuc
 npm install
 ```
 
