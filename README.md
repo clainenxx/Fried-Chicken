@@ -2,7 +2,7 @@
 
 Sistem kasir toko fried chicken (dual-screen kasir/display, QRIS via Midtrans) + website pre-order online. Frontend React + Vite, backend Supabase (Postgres + Auth + Realtime + Edge Functions), gambar di Cloudflare R2.
 
-Dokumen lengkap ada di folder `doucmentation/`: `PRD.md` (requirement), `ARCHITECTURE.md` (desain teknis & riwayat tiap modul), `AGENTS.md`/`CLAUDE.md` (aturan kerja AI di project ini), `TODO.md` (status & changelog per modul — **sumber kebenaran paling update**, lebih detail dari ringkasan status di bawah), `SKILL.md`, `WORKFLOW.md`.
+Dokumen lengkap ada di folder `documentation/`: `PRD.md` (requirement), `ARCHITECTURE.md` (desain teknis & riwayat tiap modul), `AGENTS.md`/`CLAUDE.md` (aturan kerja AI di project ini), `TODO.md` (status & changelog per modul — **sumber kebenaran paling update**, lebih detail dari ringkasan status di bawah), `SKILL.md`, `WORKFLOW.md`.
 
 ## Struktur singkat
 - `src/` — frontend React (Vite).
@@ -31,12 +31,12 @@ Buka **SQL Editor** di dashboard Supabase project baru Anda → New Query → te
 
 Ini akan membuat semua tabel (`profiles`, `products`, `banners`, `vouchers`, `settings`, `orders`, `order_items`, `payment_transactions`), RLS policy, function/RPC (`current_user_role`, `validate_voucher`, `update_product_stock`, `decrement_product_stock`, `cancel_pending_order`, `verify_order_pickup`, dll.), trigger, index, dan mendaftarkan tabel `products` ke Realtime publication — persis seperti hasil `supabase db push` di project asli.
 
-> Sudah punya Supabase CLI dan lebih suka cara itu? Jalankan `supabase link --project-ref <ref-project-anda>` lalu `supabase db push` — ini menjalankan file-file di `supabase/migrations/` satu-satu dengan tracking versi (lebih rapi untuk perubahan selanjutnya). `schema.sql` adalah alternatif kalau Anda cukup pakai browser saja.
+> Sudah punya Supabase CLI dan lebih suka cara itu? Jalankan `supabase link --project-ref https://github.com/clainenxx/Fried-Chicken` lalu `supabase db push` — ini menjalankan file-file di `supabase/migrations/` satu-satu dengan tracking versi (lebih rapi untuk perubahan selanjutnya). `schema.sql` adalah alternatif kalau Anda cukup pakai browser saja.
 
 ### 4. Deploy Edge Functions
 Perlu [Supabase CLI](https://supabase.com/docs/guides/cli) ter-install & login (`supabase login`), lalu:
 ```bash
-supabase link --project-ref <ref-project-anda>
+supabase link --project-ref https://github.com/clainenxx/Fried-Chicken
 supabase functions deploy kasir-checkout public-checkout midtrans-webhook manage-staff product-image-upload get-order
 ```
 `midtrans-webhook` butuh verifikasi JWT dimatikan khusus function itu — pastikan `supabase/config.toml` (`[functions.midtrans-webhook] verify_jwt = false`) ikut ter-push, atau set manual lewat Dashboard → Edge Functions → `midtrans-webhook` → Settings.
@@ -99,4 +99,4 @@ npm run dev
 Kalau ada migration baru yang belum jalan di project Supabase Anda: `supabase db push` (kalau pakai CLI), atau jalankan file migration baru itu satu-satu manual lewat SQL Editor sesuai urutan nomornya.
 
 ## Status
-Lihat `doucmentation/TODO.md` untuk status & changelog lengkap per modul (source of truth, selalu paling update). Ringkasannya: fitur inti — auth & role, manajemen produk/banner/voucher, kasir dual-screen + realtime sync ke display, integrasi QRIS Midtrans, stok produk realtime, website publik + pre-order online, scan QR pickup — sudah selesai dari sisi kode dan sudah melalui security hardening (lihat `doucmentation/ARCHITECTURE.md` §6 Modul 18). Sebagian besar **belum ditest live** end-to-end di project Supabase production sungguhan (hanya dicek sintaks) — jalankan checklist testing manual di tiap migration & `doucmentation/WORKFLOW.md` §3 sebelum dipakai untuk transaksi asli.
+Lihat `documentation/TODO.md` untuk status & changelog lengkap per modul (source of truth, selalu paling update). Ringkasannya: fitur inti — auth & role, manajemen produk/banner/voucher, kasir dual-screen + realtime sync ke display, integrasi QRIS Midtrans, stok produk realtime, website publik + pre-order online, scan QR pickup — sudah selesai dari sisi kode dan sudah melalui security hardening (lihat `documentation/ARCHITECTURE.md` §6 Modul 18). Sebagian besar **belum ditest live** end-to-end di project Supabase production sungguhan (hanya dicek sintaks) — jalankan checklist testing manual di tiap migration & `documentation/WORKFLOW.md` §3 sebelum dipakai untuk transaksi asli.
